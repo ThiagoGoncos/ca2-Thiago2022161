@@ -1,52 +1,39 @@
 package com.cct.csd.gardastationmanager.entity;
 
-import jakarta.persistence.Column;
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
-import jakarta.persistence.Table;
+import jakarta.persistence.*;
 
 @Entity
-@Table(name = "garda_stations") 
+@Table(name = "garda_stations")
 public class GardaStation {
 
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY) 
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @Column(name = "station_name", nullable = false, length = 200)
-    private String stationName; 
+    @Column(name = "station_name", nullable = false)
+    private String stationName;
 
-    @Column(name = "address", length = 255)
-    private String address; 
-    
-    @Column(name = "district", length = 100)
-    private String district; 
+    private String division;
 
-    @Column(name = "county", length = 100)
-    private String county; 
+    private String address;
 
-    @Column(name = "phone_number", length = 50)
-    private String phoneNumber; 
+    private Double latitude;
 
-    @Column(name = "latitude")
-    private Double latitude; 
+    private Double longitude;
 
-    @Column(name = "longitude")
-    private Double longitude; 
+    @Column(name = "original_object_id")
+    private Long originalObjectId;
 
-    public GardaStation() {
-    }
+    public GardaStation() {}
 
-    public GardaStation(String stationName, String address, String district, String county, String phoneNumber, Double latitude, Double longitude) {
+    public GardaStation(String stationName, String division, String address,
+                        Double latitude, Double longitude, Long originalObjectId) {
         this.stationName = stationName;
+        this.division = division;
         this.address = address;
-        this.district = district;
-        this.county = county;
-        this.phoneNumber = phoneNumber;
         this.latitude = latitude;
         this.longitude = longitude;
+        this.originalObjectId = originalObjectId;
     }
 
 	public Long getId() {
@@ -65,36 +52,20 @@ public class GardaStation {
 		this.stationName = stationName;
 	}
 
+	public String getDivision() {
+		return division;
+	}
+
+	public void setDivision(String division) {
+		this.division = division;
+	}
+
 	public String getAddress() {
 		return address;
 	}
 
 	public void setAddress(String address) {
 		this.address = address;
-	}
-
-	public String getDistrict() {
-		return district;
-	}
-
-	public void setDistrict(String district) {
-		this.district = district;
-	}
-
-	public String getCounty() {
-		return county;
-	}
-
-	public void setCounty(String county) {
-		this.county = county;
-	}
-
-	public String getPhoneNumber() {
-		return phoneNumber;
-	}
-
-	public void setPhoneNumber(String phoneNumber) {
-		this.phoneNumber = phoneNumber;
 	}
 
 	public Double getLatitude() {
@@ -112,18 +83,13 @@ public class GardaStation {
 	public void setLongitude(Double longitude) {
 		this.longitude = longitude;
 	}
-	
-	 @Override
-	    public String toString() {
-	        return "GardaStation{" +
-	               "id=" + id +
-	               ", stationName='" + stationName + '\'' +
-	               ", address='" + address + '\'' +
-	               ", district='" + district + '\'' +
-	               ", county='" + county + '\'' +
-	               ", phoneNumber='" + phoneNumber + '\'' +
-	               ", latitude=" + latitude +
-	               ", longitude=" + longitude +
-	               '}';
-	    }
+
+	public Long getOriginalObjectId() {
+		return originalObjectId;
+	}
+
+	public void setOriginalObjectId(Long originalObjectId) {
+		this.originalObjectId = originalObjectId;
+	}
+    
 }
