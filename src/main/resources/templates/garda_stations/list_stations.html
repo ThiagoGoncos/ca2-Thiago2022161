@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Garda Stations</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <h1>Garda Stations in Dublin</h1>
+
+    <a href="#" class="add-btn">Add New Garda Station</a>
+
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Station Name</th>
+                <th>Division</th>
+                <th>Address</th>
+                <th>Latitude</th>
+                <th>Longitude</th>
+                <th>Object ID</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="station : ${gardaStations}">
+                <td th:text="${station.id}"></td>
+                <td th:text="${station.stationName}"></td>
+                <td th:text="${station.division}"></td>
+                <td th:text="${station.address}"></td>
+                <td th:text="${station.latitude}"></td>
+                <td th:text="${station.longitude}"></td>
+                <td th:text="${station.originalObjectId}"></td>
+            </tr>
+        </tbody>
+    </table>
+</body>
+</html>
