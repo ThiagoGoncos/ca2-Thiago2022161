@@ -30,14 +30,24 @@ public class GardaStationController {
         return "garda_stations/add_station";
     }
 
-    @PostMapping("/garda-stations")
-    public String saveStation(@Valid @ModelAttribute("gardaStation") GardaStation gardaStation,
-                              BindingResult result,
-                              Model model) {
+    // NOVO MÉTODO ADICIONADO
+    @PostMapping("/save-station")
+    public String saveGardaStation(@Valid @ModelAttribute("gardaStation") GardaStation gardaStation,
+                                   BindingResult result) {
         if (result.hasErrors()) {
             return "garda_stations/add_station";
         }
         gardaStationService.saveGardaStation(gardaStation);
         return "redirect:/garda-stations";
+    }
+
+    @GetMapping("/edit-station/{id}")
+    public String showEditForm(@PathVariable("id") Long id, Model model) {
+        GardaStation station = gardaStationService.getGardaStationById(id);
+        if (station == null) {
+            return "redirect:/garda-stations";
+        }
+        model.addAttribute("gardaStation", station);
+        return "garda_stations/add_station";
     }
 }

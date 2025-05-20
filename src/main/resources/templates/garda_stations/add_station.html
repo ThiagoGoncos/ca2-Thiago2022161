@@ -2,40 +2,44 @@
 <html xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
-    <title>Add Garda Station</title>
+    <title>Add / Edit Garda Station</title>
     <link rel="stylesheet" th:href="@{/css/style.css}">
 </head>
 <body>
-<h1>Add New Garda Station</h1>
+    <h1 th:text="${gardaStation.id != null} ? 'Edit Garda Station' : 'Add New Garda Station'"></h1>
 
-<form th:action="@{/garda-stations}" th:object="${gardaStation}" method="post">
-    <label>Station Name:</label>
-    <input type="text" th:field="*{stationName}"/>
-    <div th:if="${#fields.hasErrors('stationName')}" th:errors="*{stationName}"></div>
+    <form th:action="@{/save-station}" th:object="${gardaStation}" method="post">
+        <input type="hidden" th:field="*{id}" />
 
-    <label>Division:</label>
-    <input type="text" th:field="*{division}"/>
-    <div th:if="${#fields.hasErrors('division')}" th:errors="*{division}"></div>
+        <label>Station Name:</label><br>
+        <input type="text" th:field="*{stationName}" required />
+        <div th:if="${#fields.hasErrors('stationName')}" th:errors="*{stationName}" class="error"></div>
+        <br>
 
-    <label>Address:</label>
-    <input type="text" th:field="*{address}"/>
-    <div th:if="${#fields.hasErrors('address')}" th:errors="*{address}"></div>
+        <label>Division:</label><br>
+        <input type="text" th:field="*{division}" />
+        <br>
 
-    <label>Latitude:</label>
-    <input type="text" th:field="*{latitude}"/>
-    <div th:if="${#fields.hasErrors('latitude')}" th:errors="*{latitude}"></div>
+        <label>Address:</label><br>
+        <input type="text" th:field="*{address}" />
+        <br>
 
-    <label>Longitude:</label>
-    <input type="text" th:field="*{longitude}"/>
-    <div th:if="${#fields.hasErrors('longitude')}" th:errors="*{longitude}"></div>
+        <label>Latitude:</label><br>
+        <input type="number" step="0.000001" th:field="*{latitude}" />
+        <br>
 
-    <label>Object ID:</label>
-    <input type="text" th:field="*{originalObjectId}"/>
-    <div th:if="${#fields.hasErrors('originalObjectId')}" th:errors="*{originalObjectId}"></div>
+        <label>Longitude:</label><br>
+        <input type="number" step="0.000001" th:field="*{longitude}" />
+        <br>
 
-    <button type="submit">Save</button>
-</form>
+        <label>Original Object ID:</label><br>
+        <input type="number" th:field="*{originalObjectId}" />
+        <br><br>
 
-<a href="/garda-stations">Back to List</a>
+        <button type="submit" class="add-btn">Save</button>
+    </form>
+
+    <br>
+    <a href="/garda-stations">← Back to List</a>
 </body>
 </html>

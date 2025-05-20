@@ -8,7 +8,7 @@
 <body>
     <h1>Garda Stations in Dublin</h1>
 
-    <a href="/garda-stations/new" class="add-btn">Add New Garda Station</a>
+    <a href="/add-station" class="add-btn">Add New Garda Station</a>
 
     <table>
         <thead>
@@ -20,6 +20,7 @@
                 <th>Latitude</th>
                 <th>Longitude</th>
                 <th>Object ID</th>
+                <th>Actions</th>
             </tr>
         </thead>
         <tbody>
@@ -31,6 +32,9 @@
                 <td th:text="${station.latitude}"></td>
                 <td th:text="${station.longitude}"></td>
                 <td th:text="${station.originalObjectId}"></td>
+                <td>
+                    <a th:href="@{'/edit-station/' + ${station.id}}" class="edit-btn">Edit</a>
+                </td>
             </tr>
         </tbody>
     </table>
