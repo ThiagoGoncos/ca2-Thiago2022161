@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Add Garda Station</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<h1>Add New Garda Station</h1>
+
+<form th:action="@{/garda-stations}" th:object="${gardaStation}" method="post">
+    <label>Station Name:</label>
+    <input type="text" th:field="*{stationName}"/>
+    <div th:if="${#fields.hasErrors('stationName')}" th:errors="*{stationName}"></div>
+
+    <label>Division:</label>
+    <input type="text" th:field="*{division}"/>
+    <div th:if="${#fields.hasErrors('division')}" th:errors="*{division}"></div>
+
+    <label>Address:</label>
+    <input type="text" th:field="*{address}"/>
+    <div th:if="${#fields.hasErrors('address')}" th:errors="*{address}"></div>
+
+    <label>Latitude:</label>
+    <input type="text" th:field="*{latitude}"/>
+    <div th:if="${#fields.hasErrors('latitude')}" th:errors="*{latitude}"></div>
+
+    <label>Longitude:</label>
+    <input type="text" th:field="*{longitude}"/>
+    <div th:if="${#fields.hasErrors('longitude')}" th:errors="*{longitude}"></div>
+
+    <label>Object ID:</label>
+    <input type="text" th:field="*{originalObjectId}"/>
+    <div th:if="${#fields.hasErrors('originalObjectId')}" th:errors="*{originalObjectId}"></div>
+
+    <button type="submit">Save</button>
+</form>
+
+<a href="/garda-stations">Back to List</a>
+</body>
+</html>
