@@ -30,7 +30,6 @@ public class GardaStationController {
         return "garda_stations/add_station";
     }
 
-    // NOVO MÉTODO ADICIONADO
     @PostMapping("/save-station")
     public String saveGardaStation(@Valid @ModelAttribute("gardaStation") GardaStation gardaStation,
                                    BindingResult result) {
@@ -49,5 +48,11 @@ public class GardaStationController {
         }
         model.addAttribute("gardaStation", station);
         return "garda_stations/add_station";
+    }
+
+    @GetMapping("/delete-station/{id}")
+    public String deleteGardaStation(@PathVariable("id") Long id) {
+        gardaStationService.deleteGardaStationById(id);
+        return "redirect:/garda-stations";
     }
 }

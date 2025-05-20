@@ -8,7 +8,7 @@
 <body>
     <h1>Garda Stations in Dublin</h1>
 
-    <a href="/add-station" class="add-btn">Add New Garda Station</a>
+    <a href="/garda-stations/new" class="add-btn">Add New Garda Station</a>
 
     <table>
         <thead>
@@ -34,6 +34,10 @@
                 <td th:text="${station.originalObjectId}"></td>
                 <td>
                     <a th:href="@{'/edit-station/' + ${station.id}}" class="edit-btn">Edit</a>
+                    <a th:href="@{'/delete-station/' + ${station.id}}" class="delete-btn"
+                       onclick="return confirm('Are you sure you want to delete this station?');">
+                        Delete
+                    </a>
                 </td>
             </tr>
         </tbody>
