@@ -4,13 +4,13 @@ import jakarta.persistence.*;
 import java.util.Set;
 
 @Entity
-@Table(name = "roles")
 public class Role {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    @Column(unique = true)
     private String name;
 
     @ManyToMany(mappedBy = "roles")
@@ -22,7 +22,8 @@ public class Role {
         this.name = name;
     }
 
-    // Getters and setters
+    // Getters and Setters
+
     public Long getId() {
         return id;
     }
