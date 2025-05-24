@@ -3,26 +3,28 @@ package com.cct.csd.gardastationmanager.entity;
 import jakarta.persistence.*;
 import java.util.Set;
 
-@Entity
+@Entity  // This class is a JPA entity mapped to a table in the database
 public class User {
 
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Id  // Primary key
+    @GeneratedValue(strategy = GenerationType.IDENTITY)  // Auto-increment ID
     private Long id;
-    private String name;
-    private String password;
 
-    @ManyToMany(fetch = FetchType.EAGER)
-    @JoinTable(
-        name = "user_roles",
-        joinColumns = @JoinColumn(name = "user_id"),
-        inverseJoinColumns = @JoinColumn(name = "role_id")
+    private String name;     // Username used to login
+    private String password; // Encrypted password
+
+    // Many-to-Many relationship with Role table
+    @ManyToMany(fetch = FetchType.EAGER)  // Always fetch roles with user
+    @JoinTable(  // Join table for the relationship
+        name = "user_roles",  // Name of the join table
+        joinColumns = @JoinColumn(name = "user_id"),  // Foreign key to this class
+        inverseJoinColumns = @JoinColumn(name = "role_id")  // Foreign key to Role
     )
-    private Set<Role> roles;
+    private Set<Role> roles;  // A user can have multiple roles
 
-    public User() {}
+    public User() {}  // Empty constructor required by JPA
 
-    // Getters and Setters
+    // Getters and Setters (used to access and modify values)
 
     public Long getId() {
         return id;

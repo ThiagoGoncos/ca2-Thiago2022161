@@ -16,30 +16,31 @@ import java.util.Set;
 public class UserServiceImpl implements UserService {
 
     @Autowired
-    private UserRepository userRepository;
+    private UserRepository userRepository; // to save and find users
 
     @Autowired
-    private RoleRepository roleRepository;
+    private RoleRepository roleRepository; // to check or create roles
 
     @Autowired
-    private PasswordEncoder passwordEncoder;
+    private PasswordEncoder passwordEncoder; // to encrypt user password
 
     @Override
     public void saveUser(UserDto userDto) {
         User user = new User();
         user.setName(userDto.getName());
-        user.setPassword(passwordEncoder.encode(userDto.getPassword()));
+        user.setPassword(passwordEncoder.encode(userDto.getPassword())); // encrypt password
 
+        // check if "ROLE_USER" exists, if not, create it
         Role role = roleRepository.findByName("ROLE_USER")
                 .orElseGet(() -> roleRepository.save(new Role("ROLE_USER")));
 
-        user.setRoles(Set.of(role));
-        userRepository.save(user);
+        user.setRoles(Set.of(role)); // set default role for new user
+        userRepository.save(user); // save user to the database
     }
     
     @Override
     public Optional<User> findByUsername(String username) {
-        return userRepository.findByName(username);
+        return userRepository.findByName(username); // find user by username
     }
     
 }

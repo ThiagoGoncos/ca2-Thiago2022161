@@ -3,26 +3,26 @@ package com.cct.csd.gardastationmanager.entity;
 import jakarta.persistence.*;
 import java.util.Set;
 
-@Entity
+@Entity  // This class will be mapped to a database table automatically
 public class Role {
 
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Id  // Primary key
+    @GeneratedValue(strategy = GenerationType.IDENTITY)  // Auto-increment
     private Long id;
 
-    @Column(unique = true)
+    @Column(unique = true)  // Role name must be unique (no duplicates)
     private String name;
 
-    @ManyToMany(mappedBy = "roles")
-    private Set<User> users;
+    @ManyToMany(mappedBy = "roles")  // This matches the relationship declared in User
+    private Set<User> users;  // A role can belong to many users
 
-    public Role() {}
+    public Role() {}  // Empty constructor required by JPA
 
-    public Role(String name) {
+    public Role(String name) {  // Constructor to quickly create a role by name
         this.name = name;
     }
 
-    // Getters and Setters
+    // Getters and Setters (used by JPA and also for accessing/modifying data)
 
     public Long getId() {
         return id;

@@ -1,18 +1,23 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
+<html xmlns:th="http://www.thymeleaf.org"> <!-- Enable Thymeleaf for dynamic content -->
 <head>
     <meta charset="UTF-8">
     <title>Garda Stations</title>
-    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <link rel="stylesheet" th:href="@{/css/style.css}"> <!-- Link to external CSS -->
 </head>
 <body>
+
+    <!-- Page title -->
     <h1>Garda Stations in Dublin</h1>
 
+    <!-- Button to go to the Add Station form -->
     <a href="/garda-stations/new" class="add-btn">Add New Garda Station</a>
 
+    <!-- Table to display all Garda Stations -->
     <table>
         <thead>
             <tr>
+                <!-- Column headers -->
                 <th>ID</th>
                 <th>Station Name</th>
                 <th>Address</th>
@@ -21,10 +26,11 @@
                 <th>Phone</th>
                 <th>Latitude</th>
                 <th>Longitude</th>
-                <th>Actions</th>
+                <th>Actions</th> <!-- Edit / Delete -->
             </tr>
         </thead>
         <tbody>
+            <!-- Loop through each station in the list -->
             <tr th:each="station : ${gardaStations}">
                 <td th:text="${station.id}"></td>
                 <td th:text="${station.stationName}"></td>
@@ -35,7 +41,9 @@
                 <td th:text="${station.latitude}"></td>
                 <td th:text="${station.longitude}"></td>
                 <td>
+                    <!-- Edit button with dynamic link -->
                     <a th:href="@{'/edit-station/' + ${station.id}}" class="edit-btn">Edit</a>
+                    <!-- Delete button with confirmation popup -->
                     <a th:href="@{'/delete-station/' + ${station.id}}" class="delete-btn"
                        onclick="return confirm('Are you sure you want to delete this station?');">
                         Delete

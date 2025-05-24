@@ -1,34 +1,35 @@
 body {
-    font-family: Arial, sans-serif;
-    margin: 40px;
-    background-color: #e9ecef; /* azul acinzentado */
+    font-family: Arial, sans-serif; /* clean and easy to read */
+    margin: 40px; /* spacing around the page */
+    background-color: #e9ecef; /* light gray-blue like Garda site */
 }
 
 h1 {
-    color: #0c2340; /* azul Garda escuro */
+    color: #0c2340; /* Garda dark blue */
     margin-bottom: 20px;
-    border-left: 8px solid #ffcc00; /* detalhe dourado */
-    padding-left: 10px;
+    border-left: 8px solid #ffcc00; /* gold accent like Garda brand */
+    padding-left: 10px; /* space between border and text */
 }
 
 table {
-    width: 100%;
-    border-collapse: collapse;
+    width: 100%; /* full width */
+    border-collapse: collapse; /* no spacing between cells */
     background-color: #fff;
-    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1); /* subtle shadow for depth */
 }
 
 table th, table td {
-    border: 1px solid #dee2e6;
+    border: 1px solid #dee2e6; /* light gray border */
     padding: 10px;
     text-align: left;
 }
 
 table th {
-    background-color: #f8f9fa;
-    color: #0c2340;
+    background-color: #f8f9fa; /* very light gray */
+    color: #0c2340; /* Garda dark blue */
 }
 
+/* Common button styles */
 .add-btn,
 .edit-btn,
 .delete-btn {
@@ -41,25 +42,28 @@ table th {
     font-weight: bold;
 }
 
+/* Add button - blue color */
 .add-btn {
     margin-bottom: 15px;
-    background-color: #003865;
+    background-color: #003865; /* Garda strong blue */
     color: white;
 }
 
 .add-btn:hover {
-    background-color: #001f3f;
+    background-color: #001f3f; /* darker on hover */
 }
 
+/* Edit button - golden color */
 .edit-btn {
-    background-color: #ffcc00; /* dourado Garda */
+    background-color: #ffcc00; /* Garda gold */
     color: #0c2340;
 }
 
 .edit-btn:hover {
-    background-color: #e6b800;
+    background-color: #e6b800; /* darker gold */
 }
 
+/* Delete button - red */
 .delete-btn {
     background-color: #dc3545;
     color: white;
@@ -69,21 +73,23 @@ table th {
     background-color: #c82333;
 }
 
+/* Login box styling */
 .login-container {
     background-color: white;
     padding: 30px;
     border-radius: 8px;
-    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    box-shadow: 0 0 10px rgba(0,0,0,0.1); /* soft shadow */
     width: 350px;
-    margin: 100px auto;
+    margin: 100px auto; /* center on screen */
 }
 
 .login-container h2 {
     text-align: center;
     margin-bottom: 20px;
-    color: #0c2340;
+    color: #0c2340; /* dark blue title */
 }
 
+/* Input fields for login */
 .login-container input[type="text"],
 .login-container input[type="password"] {
     width: 100%;
@@ -93,6 +99,7 @@ table th {
     border-radius: 4px;
 }
 
+/* Login button */
 .login-container button {
     width: 100%;
     padding: 12px;
@@ -108,12 +115,14 @@ table th {
     background-color: #001f3f;
 }
 
+/* Error message in login */
 .login-container .message {
     color: red;
     text-align: center;
     margin-bottom: 10px;
 }
 
+/* Success message in login */
 .login-container .success {
     color: green;
 }

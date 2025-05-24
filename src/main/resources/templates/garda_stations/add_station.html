@@ -1,49 +1,64 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
+<html xmlns:th="http://www.thymeleaf.org"> <!-- Enable Thymeleaf syntax -->
 <head>
     <meta charset="UTF-8">
     <title>Add / Edit Garda Station</title>
-    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <link rel="stylesheet" th:href="@{/css/style.css}"> <!-- Link to CSS -->
 </head>
 <body>
+
+    <!-- Dynamic title: shows 'Edit' if there's an ID, else 'Add New' -->
     <h1 th:text="${gardaStation.id != null} ? 'Edit Garda Station' : 'Add New Garda Station'"></h1>
 
+    <!-- Form bound to GardaStation object and submits to /save-station -->
     <form th:action="@{/save-station}" th:object="${gardaStation}" method="post">
+
+        <!-- Hidden ID field for edit mode -->
         <input type="hidden" th:field="*{id}" />
 
+        <!-- Station Name input (required) -->
         <label>Station Name:</label><br>
         <input type="text" th:field="*{stationName}" required />
+        <!-- Show validation error if stationName is invalid -->
         <div th:if="${#fields.hasErrors('stationName')}" th:errors="*{stationName}" class="error"></div>
         <br>
 
+        <!-- Address input -->
         <label>Address:</label><br>
         <input type="text" th:field="*{address}" />
         <br>
 
+        <!-- District input -->
         <label>District:</label><br>
         <input type="text" th:field="*{district}" />
         <br>
 
+        <!-- County input -->
         <label>County:</label><br>
         <input type="text" th:field="*{county}" />
         <br>
 
+        <!-- Phone input -->
         <label>Phone:</label><br>
         <input type="text" th:field="*{phone}" />
         <br>
 
+        <!-- Latitude input (decimal number) -->
         <label>Latitude:</label><br>
         <input type="number" step="0.000001" th:field="*{latitude}" />
         <br>
 
+        <!-- Longitude input (decimal number) -->
         <label>Longitude:</label><br>
         <input type="number" step="0.000001" th:field="*{longitude}" />
         <br><br>
 
+        <!-- Submit button -->
         <button type="submit" class="add-btn">Save</button>
     </form>
 
     <br>
+    <!-- Back to station list -->
     <a href="/garda-stations">← Back to List</a>
 </body>
 </html>
