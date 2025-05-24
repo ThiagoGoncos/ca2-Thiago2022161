@@ -15,11 +15,12 @@
             <tr>
                 <th>ID</th>
                 <th>Station Name</th>
-                <th>Division</th>
                 <th>Address</th>
+                <th>District</th>
+                <th>County</th>
+                <th>Phone</th>
                 <th>Latitude</th>
                 <th>Longitude</th>
-                <th>Object ID</th>
                 <th>Actions</th>
             </tr>
         </thead>
@@ -27,11 +28,12 @@
             <tr th:each="station : ${gardaStations}">
                 <td th:text="${station.id}"></td>
                 <td th:text="${station.stationName}"></td>
-                <td th:text="${station.division}"></td>
                 <td th:text="${station.address}"></td>
+                <td th:text="${station.district}"></td>
+                <td th:text="${station.county}"></td>
+                <td th:text="${station.phone}"></td>
                 <td th:text="${station.latitude}"></td>
                 <td th:text="${station.longitude}"></td>
-                <td th:text="${station.originalObjectId}"></td>
                 <td>
                     <a th:href="@{'/edit-station/' + ${station.id}}" class="edit-btn">Edit</a>
                     <a th:href="@{'/delete-station/' + ${station.id}}" class="delete-btn"

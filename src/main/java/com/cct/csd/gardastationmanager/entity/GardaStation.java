@@ -13,27 +13,24 @@ public class GardaStation {
     @Column(name = "station_name", nullable = false)
     private String stationName;
 
-    private String division;
-
     private String address;
-
+    private String district;
+    private String county;
+    private String phone;
     private Double latitude;
-
     private Double longitude;
-
-    @Column(name = "original_object_id")
-    private Long originalObjectId;
 
     public GardaStation() {}
 
-    public GardaStation(String stationName, String division, String address,
-                        Double latitude, Double longitude, Long originalObjectId) {
+    public GardaStation(String stationName, String address, String district, String county,
+                        String phone, Double latitude, Double longitude) {
         this.stationName = stationName;
-        this.division = division;
         this.address = address;
+        this.district = district;
+        this.county = county;
+        this.phone = phone;
         this.latitude = latitude;
         this.longitude = longitude;
-        this.originalObjectId = originalObjectId;
     }
 
 	public Long getId() {
@@ -52,20 +49,36 @@ public class GardaStation {
 		this.stationName = stationName;
 	}
 
-	public String getDivision() {
-		return division;
-	}
-
-	public void setDivision(String division) {
-		this.division = division;
-	}
-
 	public String getAddress() {
 		return address;
 	}
 
 	public void setAddress(String address) {
 		this.address = address;
+	}
+
+	public String getDistrict() {
+		return district;
+	}
+
+	public void setDistrict(String district) {
+		this.district = district;
+	}
+
+	public String getCounty() {
+		return county;
+	}
+
+	public void setCounty(String county) {
+		this.county = county;
+	}
+
+	public String getPhone() {
+		return phone;
+	}
+
+	public void setPhone(String phone) {
+		this.phone = phone;
 	}
 
 	public Double getLatitude() {
@@ -82,14 +95,6 @@ public class GardaStation {
 
 	public void setLongitude(Double longitude) {
 		this.longitude = longitude;
-	}
-
-	public Long getOriginalObjectId() {
-		return originalObjectId;
-	}
-
-	public void setOriginalObjectId(Long originalObjectId) {
-		this.originalObjectId = originalObjectId;
 	}
     
 }

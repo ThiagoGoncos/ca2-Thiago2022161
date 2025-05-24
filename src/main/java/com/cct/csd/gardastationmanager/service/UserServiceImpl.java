@@ -28,7 +28,6 @@ public class UserServiceImpl implements UserService {
     public void saveUser(UserDto userDto) {
         User user = new User();
         user.setName(userDto.getName());
-        user.setEmail(userDto.getEmail());
         user.setPassword(passwordEncoder.encode(userDto.getPassword()));
 
         Role role = roleRepository.findByName("ROLE_USER")
@@ -37,9 +36,10 @@ public class UserServiceImpl implements UserService {
         user.setRoles(Set.of(role));
         userRepository.save(user);
     }
-
+    
     @Override
-    public Optional<User> findByEmail(String email) {
-        return userRepository.findByEmail(email);
+    public Optional<User> findByUsername(String username) {
+        return userRepository.findByName(username);
     }
+    
 }

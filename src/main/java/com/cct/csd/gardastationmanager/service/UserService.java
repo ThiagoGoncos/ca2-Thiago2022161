@@ -7,5 +7,5 @@ import java.util.Optional;
 
 public interface UserService {
     void saveUser(UserDto userDto);
-    Optional<User> findByEmail(String email);
+    Optional<User> findByUsername(String username); 
 }

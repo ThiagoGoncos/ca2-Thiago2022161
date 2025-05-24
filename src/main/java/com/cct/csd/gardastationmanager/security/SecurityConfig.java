@@ -36,7 +36,6 @@ public class SecurityConfig {
             )
             .formLogin(form -> form
                 .loginPage("/login")
-                .usernameParameter("email") 
                 .defaultSuccessUrl("/garda-stations", true)
                 .permitAll()
             )

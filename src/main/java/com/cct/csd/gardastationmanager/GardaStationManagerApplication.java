@@ -26,12 +26,11 @@ public class GardaStationManagerApplication {
             Role adminRole = roleRepo.findByName("ROLE_ADMIN")
                     .orElseGet(() -> roleRepo.save(new Role("ROLE_ADMIN")));
 
-            Optional<User> existingAdmin = userRepo.findByEmail("cct1234@cctcollege.com");
+            Optional<User> existingAdmin = userRepo.findByName("CCT1234");
 
             if (existingAdmin.isEmpty()) {
                 User adminUser = new User();
                 adminUser.setName("CCT1234");
-                adminUser.setEmail("cct1234@cctcollege.com");
                 adminUser.setPassword(passwordEncoder.encode("54321"));
                 adminUser.setRoles(Set.of(adminRole));
                 userRepo.save(adminUser);
