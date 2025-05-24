@@ -1,12 +1,14 @@
 body {
     font-family: Arial, sans-serif;
     margin: 40px;
-    background-color: #f4f4f4;
+    background-color: #e9ecef; /* azul acinzentado */
 }
 
 h1 {
-    color: #333;
+    color: #0c2340; /* azul Garda escuro */
     margin-bottom: 20px;
+    border-left: 8px solid #ffcc00; /* detalhe dourado */
+    padding-left: 10px;
 }
 
 table {
@@ -17,13 +19,14 @@ table {
 }
 
 table th, table td {
-    border: 1px solid #ddd;
+    border: 1px solid #dee2e6;
     padding: 10px;
     text-align: left;
 }
 
 table th {
-    background-color: #f0f0f0;
+    background-color: #f8f9fa;
+    color: #0c2340;
 }
 
 .add-btn,
@@ -40,22 +43,21 @@ table th {
 
 .add-btn {
     margin-bottom: 15px;
-    background-color: #007bff;
+    background-color: #003865;
     color: white;
 }
 
 .add-btn:hover {
-    background-color: #0056b3;
+    background-color: #001f3f;
 }
 
 .edit-btn {
-    background-color: #ffc107;
-    color: #000;
+    background-color: #ffcc00; /* dourado Garda */
+    color: #0c2340;
 }
 
 .edit-btn:hover {
-    background-color: #e0a800;
-    color: #000;
+    background-color: #e6b800;
 }
 
 .delete-btn {
@@ -79,6 +81,7 @@ table th {
 .login-container h2 {
     text-align: center;
     margin-bottom: 20px;
+    color: #0c2340;
 }
 
 .login-container input[type="text"],
@@ -93,12 +96,16 @@ table th {
 .login-container button {
     width: 100%;
     padding: 12px;
-    background-color: #007BFF;
+    background-color: #003865;
     color: white;
     border: none;
     border-radius: 4px;
     font-weight: bold;
     cursor: pointer;
+}
+
+.login-container button:hover {
+    background-color: #001f3f;
 }
 
 .login-container .message {
